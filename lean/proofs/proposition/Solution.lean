@@ -1,6 +1,5 @@
 import Target
 
--- Part 1: Every DDMOG on n > 0 vertices has magic constant 0
 
 private lemma s3ba3_weight_mul_label_sum {n : ℕ} (arc : Fin n → Fin n → Prop) :
     ∑ v : Fin n, DDMOGConnectedMinimum.weight arc v * DDMOGConnectedMinimum.label v = 0 := by
@@ -25,7 +24,6 @@ private lemma s3ba3_magic_eq_zero {n : ℕ} (hn : 0 < n) (arc : Fin n → Fin n 
   · exact hm
   · linarith [s3ba3_sum_label_pos hn]
 
--- Part 2: Partition polynomial expansion
 
 private def s3ba3_allPairs (n : ℕ) : Finset (Fin n × Fin n) :=
   (Finset.univ ×ˢ Finset.univ).filter fun pair => pair.1 < pair.2
@@ -191,7 +189,6 @@ private lemma s3ba3_partitionPolynomial_coeff {n m : ℕ}
       rcases hresp e hne with ⟨b, hb, h1, h2⟩
       exact he (Finset.mem_biUnion.mpr ⟨b, hb, by simp [h1, h2, hlt]⟩)
 
--- Part 3: Partition Mobius inversion (zero-induction cancellation)
 
 private def s3ba3_restrictPart {α : Type*} [DecidableEq α] {S : Finset α}
     (x : α) (hx : x ∈ S) (p : Finpartition S) : Finpartition (S.erase x) where
@@ -515,7 +512,6 @@ private lemma s3ba3_mobius_sum {α : Type*} [DecidableEq α] (S : Finset α) (hS
       exact Finset.card_pos.mpr ⟨b, hb⟩
     exact s3ba3_mobius_weight_cancel q.parts.card hqpos
 
--- Part 4: Connected-component bijection & connectedCoefficient = count of connected zero-weight orientations
 
 private def s3ba3_arcOf {n : ℕ} (g : Fin n × Fin n → Fin 3) (u v : Fin n) : Prop :=
   (u < v ∧ g (u, v) = 1) ∨ (v < u ∧ g (v, u) = 2)
@@ -849,7 +845,6 @@ private lemma s3ba3_connectedCoefficient_eq_card {n m : ℕ} (hn : 0 < n) :
       rw [hcard]
   · rw [Finset.sum_boole]
 
--- Part 5: Bridge between validOrients and ConnectedNontrivialDDMOG
 
 private lemma s3ba3_compSet_card_one_iff {n : ℕ} (hn : 0 < n) (g : Fin n × Fin n → Fin 3) :
     (s3ba3_compSet g).card = 1 ↔ (SimpleGraph.fromRel (s3ba3_arcOf g)).Connected := by
@@ -1149,7 +1144,6 @@ private lemma s3ba3_arcCount_le_choose_two {n : ℕ} (arc : Fin n → Fin n → 
           · exact ⟨(b, a), by simp [s3ba3_allPairs, hgt], Finset.pair_comm b a⟩
       rw [hcard, Finset.card_powersetCard, Finset.card_univ, Fintype.card_fin]
 
--- Part 6: Degree >= 3, n <= 4 impossible, n % 4 = 2 parity
 
 private noncomputable def s3ba3_nbhd {n : ℕ} (arc : Fin n → Fin n → Prop) (v : Fin n) :
     Finset (Fin n) := by
@@ -1392,7 +1386,6 @@ private lemma s3ba3_no_three_regular_mod4_eq2 {n : ℕ} (hmod : n % 4 = 2)
   rw [hL] at hmod4
   omega
 
--- Part 7: Certified finite backtracking for (6,10), (7,11), (8,12), (9,14)
 
 private def s3ba3_popcount : ℕ → ℕ → ℕ
   | 0, _ => 0
@@ -1500,7 +1493,6 @@ private lemma s3ba3_check_9_14 :
       · exact h2 _ (hget 16 (by omega) c2)
       · exact h3 _ (hget 24 (by omega) (by omega))
 
--- Soundness of bitmask checker
 
 private lemma s3ba3_genMasks_complete (k maxD m : ℕ) (hm : m < 2 ^ k)
     (hp : s3ba3_popcount k m ≤ maxD) : m ∈ s3ba3_genMasks k maxD := by
@@ -2043,7 +2035,6 @@ private lemma s3ba3_paperMS_lower_bound {n m : ℕ} (hn : 0 < n)
       omega
     · omega
 
--- Part 8: Main theorem wishpool_solution
 
 theorem wishpool_solution : wishpool_target_prop := by
   intro n hn
